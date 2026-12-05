@@ -3,27 +3,27 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0"/>
-<title>আকাশ স্মার্ট স্ক্যানার প্রো — Made by আকাশ from মানিকগঞ্জ</title>
+<title>আকাশ স্মার্ট স্ক্যানার — Made by আকাশ from মানিকগঞ্জ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#040711;--glass:rgba(13,20,38,.84);--card:rgba(19,29,52,.92);
-  --inp:rgba(5,9,20,.9);--bd:rgba(148,163,184,.18);--bd-glow:rgba(56,189,248,.45);
-  --tx:#f8fafc;--mu:#94a3b8;--ac:#10b981;--sky:#0ea5e9;--warn:#f59e0b;--err:#ef4444;
-  --key-bn:#6ee7b7;--key-en:#7dd3fc;--grad-bg:
-    radial-gradient(760px circle at 12% -8%,rgba(14,165,233,.22),transparent 54%),
-    radial-gradient(640px circle at 88% 6%,rgba(16,185,129,.16),transparent 50%),
-    radial-gradient(560px circle at 50% 105%,rgba(99,102,241,.14),transparent 55%),#040711;
+  --bg:#02040a;--glass:rgba(8,14,30,.86);--card:rgba(13,22,46,.92);
+  --inp:rgba(3,7,18,.92);--bd:rgba(56,189,248,.22);--bd-glow:rgba(34,211,238,.55);
+  --tx:#f8fafc;--mu:#94a3b8;--ac:#10b981;--sky:#00e5ff;--pink:#ec4899;--warn:#f59e0b;--err:#ef4444;
+  --key-bn:#34d399;--key-en:#38bdf8;--grad-bg:
+    radial-gradient(700px circle at 12% -5%,rgba(0,229,255,.20),transparent 52%),
+    radial-gradient(620px circle at 88% 8%,rgba(236,72,153,.18),transparent 50%),
+    radial-gradient(560px circle at 50% 100%,rgba(37,99,235,.16),transparent 55%),#02040a;
 }
 body.light{
-  --bg:#eef3f9;--glass:rgba(255,255,255,.9);--card:rgba(248,250,252,.96);
+  --bg:#eef3f9;--glass:rgba(255,255,255,.92);--card:rgba(248,250,252,.98);
   --inp:#ffffff;--bd:rgba(15,23,42,.12);--bd-glow:rgba(14,165,233,.5);
-  --tx:#0f172a;--mu:#475569;--key-bn:#047857;--key-en:#0369a1;
+  --tx:#0f172a;--mu:#475569;--sky:#0284c7;--key-bn:#047857;--key-en:#0369a1;
   --grad-bg:
-    radial-gradient(700px circle at 10% 0%,rgba(14,165,233,.14),transparent 50%),
-    radial-gradient(600px circle at 90% 10%,rgba(16,185,129,.12),transparent 50%),#eef3f9;
+    radial-gradient(700px circle at 10% 0%,rgba(0,229,255,.14),transparent 50%),
+    radial-gradient(600px circle at 90% 10%,rgba(236,72,153,.10),transparent 50%),#eef3f9;
 }
 *{box-sizing:border-box}
 html,body{
@@ -33,35 +33,63 @@ html,body{
 }
 .wrap{max-width:980px;margin:0 auto;padding:12px}
 
-/* Hero Header */
+/* Neon Banner-Matched Hero Header */
 header{
-  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
-  background:linear-gradient(155deg,rgba(12,20,44,.94),rgba(6,11,24,.97));
-  border:1px solid rgba(56,189,248,.38);box-shadow:0 16px 40px rgba(0,0,0,.45);
-  border-radius:22px;padding:22px 16px 18px;margin-bottom:14px
+  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;
+  background:linear-gradient(155deg,#040818 0%,#080d24 55%,#040714 100%);
+  border:1px solid rgba(56,189,248,.38);box-shadow:0 16px 46px rgba(0,229,255,.14),0 10px 30px rgba(236,72,153,.12);
+  border-radius:22px;padding:24px 16px 20px;margin-bottom:14px
 }
-.hdr-bg{position:absolute;inset:0;background:url("akash.jpg") center 20%/cover no-repeat;opacity:.38;filter:contrast(1.06) saturate(1.12);pointer-events:none;z-index:0}
-.hdr-shade{position:absolute;inset:0;background:radial-gradient(circle,rgba(5,9,22,.35),rgba(5,9,22,.82));pointer-events:none;z-index:0}
+header::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:3;
+  background:linear-gradient(90deg,#2563eb,#00e5ff,#ec4899,#3b82f6);
+  box-shadow:0 0 14px #00e5ff,0 0 22px #ec4899
+}
+header::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:3px;z-index:3;
+  background:linear-gradient(90deg,#2563eb,#ec4899,#facc15,#10b981,#00e5ff);
+  box-shadow:0 0 14px #ec4899,0 0 22px #10b981
+}
+.hdr-bg{position:absolute;inset:0;background:url("akash.jpg") center 20%/cover no-repeat;opacity:.32;filter:contrast(1.08) saturate(1.15);pointer-events:none;z-index:0}
+.hdr-shade{position:absolute;inset:0;background:radial-gradient(circle,rgba(3,6,18,.42),rgba(3,6,18,.86));pointer-events:none;z-index:0}
 header>*:not(.hdr-bg):not(.hdr-shade){position:relative;z-index:1}
-.theme-btn{
-  position:absolute !important;top:10px;right:10px;z-index:2 !important;
-  cursor:pointer;border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.74);
-  color:#fff;padding:5px 10px;border-radius:9px;font-size:.75rem;font-weight:700;backdrop-filter:blur(8px)
-}
-.btitle{margin:0;font-size:clamp(1.2rem,4.5vw,1.72rem);font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;gap:9px}
-.btitle span.grad{background:linear-gradient(95deg,#fff,#bae6fd 50%,#6ee7b7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.bicon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#10b981);color:#fff;flex-shrink:0}
-.bcredit{font-size:.8rem;font-weight:700;color:#fde68a;background:rgba(15,23,42,.74);border:1px solid rgba(251,191,36,.45);padding:4px 15px;border-radius:999px;backdrop-filter:blur(8px)}
 
-/* Main Nav Tabs */
+.theme-btn{
+  position:absolute !important;top:12px;right:12px;z-index:4 !important;
+  cursor:pointer;border:1px solid rgba(0,229,255,.35);background:rgba(5,10,24,.78);
+  color:#e0f2fe;padding:5px 10px;border-radius:9px;font-size:.74rem;font-weight:700;backdrop-filter:blur(8px)
+}
+.btitle{
+  margin:0;font-size:clamp(1.24rem,4.7vw,1.82rem);font-weight:800;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  filter:drop-shadow(0 2px 12px rgba(0,229,255,.28))
+}
+.bicon{
+  display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#00e5ff,#0284c7);color:#fff;
+  box-shadow:0 0 18px rgba(0,229,255,.55);flex-shrink:0
+}
+.bdiv{width:2px;height:26px;background:linear-gradient(180deg,transparent,#ec4899,transparent);box-shadow:0 0 8px #ec4899}
+.btitle span.grad{
+  background:linear-gradient(90deg,#ffffff 0%,#67e8f9 36%,#34d399 70%,#e879f9 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.bcredit{
+  font-size:.8rem;font-weight:700;color:#fde68a;
+  background:rgba(8,14,32,.78);border:1px solid rgba(236,72,153,.45);
+  padding:4px 15px;border-radius:999px;backdrop-filter:blur(8px);
+  box-shadow:0 0 14px rgba(236,72,153,.2)
+}
+
+/* Nav Tabs */
 .nav-tabs{
   display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px;
   background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--bd);
   padding:6px;border-radius:16px
 }
 .ntab{cursor:pointer;border:1px solid transparent;background:transparent;color:var(--mu);padding:8px 16px;border-radius:11px;font-size:.86rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.15s}
-.ntab:hover{color:var(--tx);background:rgba(56,189,248,.1)}
-.ntab.on{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;box-shadow:0 4px 14px rgba(14,165,233,.32)}
+.ntab:hover{color:var(--tx);background:rgba(0,229,255,.1)}
+.ntab.on{background:linear-gradient(135deg,#0284c7,#2563eb,#ec4899);color:#fff;box-shadow:0 4px 16px rgba(0,229,255,.28)}
 
 .mbtn{
   cursor:pointer;border:1px solid transparent;background:transparent;color:var(--mu);
@@ -69,65 +97,61 @@ header>*:not(.hdr-bg):not(.hdr-shade){position:relative;z-index:1}
   display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:.15s;text-decoration:none
 }
 .mbtn:hover{color:var(--tx);background:rgba(148,163,184,.12)}
-.mbtn.active{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff}
+.mbtn.active{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;box-shadow:0 3px 12px rgba(37,99,235,.35)}
 .mbtn.pill{border-color:var(--bd);color:var(--tx);background:var(--card)}
-.mbtn.emerald{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
-.mbtn.danger{border-color:rgba(239,68,68,.35);color:#ef4444;background:rgba(239,68,68,.1)}
+.mbtn.emerald{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;box-shadow:0 3px 12px rgba(16,185,129,.3)}
+.mbtn.danger{border-color:rgba(236,72,153,.4);color:#f472b6;background:rgba(236,72,153,.12)}
 
 .panel{
   background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--bd);
-  border-radius:20px;padding:15px;margin-bottom:14px;box-shadow:0 12px 32px rgba(0,0,0,.18)
+  border-radius:20px;padding:15px;margin-bottom:14px;box-shadow:0 12px 32px rgba(0,0,0,.22)
 }
 
 /* API Key Gate */
 .gate-card{
   max-width:500px;margin:10px auto 16px;text-align:center;
   background:var(--glass);backdrop-filter:blur(16px);
-  border:1px solid rgba(56,189,248,.42);border-radius:22px;padding:24px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35)
+  border:1px solid rgba(0,229,255,.38);border-radius:22px;padding:24px 18px;box-shadow:0 20px 50px rgba(0,0,0,.4)
 }
-.gate-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;background:linear-gradient(135deg,rgba(14,165,233,.22),rgba(16,185,129,.22));border:1px solid rgba(56,189,248,.45);display:flex;align-items:center;justify-content:center;color:#0ea5e9}
+.gate-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;background:linear-gradient(135deg,rgba(0,229,255,.22),rgba(236,72,153,.22));border:1px solid rgba(0,229,255,.45);display:flex;align-items:center;justify-content:center;color:#22d3ee}
 .gate-input-wrap{position:relative;margin:14px 0 12px;width:100%}
 .gate-input-wrap input{width:100%;min-width:0;padding:12px 46px 12px 14px;font-size:.94rem;border-radius:12px;background:var(--inp);border:1px solid var(--bd);color:var(--tx)}
 .eye-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--mu);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.gate-err{color:#ef4444;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);border-radius:10px;padding:8px 12px;font-size:.83rem;margin-top:10px;font-weight:600}
+.gate-err{color:#f43f5e;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.4);border-radius:10px;padding:8px 12px;font-size:.83rem;margin-top:10px;font-weight:600}
 .gate-help{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd);font-size:.8rem;color:var(--mu);text-align:left;line-height:1.6}
 
 /* Home Upload Box */
-.dz{border:1.5px dashed rgba(56,189,248,.52);border-radius:16px;padding:22px 14px;text-align:center;background:radial-gradient(circle at top,rgba(14,165,233,.11),transparent 70%);transition:.2s}
+.dz{border:1.5px dashed rgba(0,229,255,.48);border-radius:16px;padding:22px 14px;text-align:center;background:radial-gradient(circle at top,rgba(0,229,255,.09),rgba(236,72,153,.05) 70%);transition:.2s}
 .dz.over{border-color:var(--ac);background:rgba(16,185,129,.12)}
 .utitle{font-size:1.06rem;font-weight:800}
-.usub{font-size:.8rem;color:var(--ac);margin-top:4px;font-weight:600}
+.usub{font-size:.8rem;color:#34d399;margin-top:4px;font-weight:600}
+body.light .usub{color:#059669}
 .pmode-bar{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:5px;background:var(--card);border:1px solid var(--bd);padding:5px;border-radius:13px;margin-top:14px}
 .pmode-bar .mbtn{font-size:.82rem;padding:7px 14px}
-.pmode-bar .mbtn.fam-active{background:linear-gradient(135deg,#10b981,#0d9488);color:#fff}
+.pmode-bar .mbtn.fam-active{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff}
 .opts-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:12px;font-size:.78rem;color:var(--mu)}
 .opts-row label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 .uacts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
 .btn{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:11px 20px;border-radius:12px;font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
-.btn-g{background:linear-gradient(135deg,#10b981,#0d9488);border-color:#10b981;color:#fff}
-.btn-b{background:linear-gradient(135deg,#0ea5e9,#4f46e5);border-color:#0ea5e9;color:#fff}
+.btn-g{background:linear-gradient(135deg,#10b981,#06b6d4);border-color:#10b981;color:#fff;box-shadow:0 6px 18px rgba(16,185,129,.28)}
+.btn-b{background:linear-gradient(135deg,#2563eb,#ec4899);border-color:#3b82f6;color:#fff;box-shadow:0 6px 18px rgba(236,72,153,.24)}
 
-/* Dedicated Results Page Top Toolbar */
+/* Results Top Bar */
 .res-topbar{
-  position:sticky;top:8px;z-index:50;
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-  background:var(--glass);backdrop-filter:blur(16px);
-  border:1px solid var(--bd-glow);border-radius:16px;padding:10px 12px;margin-bottom:12px;
-  box-shadow:0 10px 28px rgba(0,0,0,.35)
+  position:sticky;top:8px;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--bd-glow);
+  border-radius:16px;padding:10px 12px;margin-bottom:12px;box-shadow:0 10px 28px rgba(0,0,0,.35)
 }
 .res-top-left{display:flex;align-items:center;gap:8px}
 .res-top-right{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.back-btn{
-  cursor:pointer;border:1px solid rgba(239,68,68,.38);background:rgba(239,68,68,.14);
-  color:#fca5a5;padding:8px 14px;border-radius:10px;font-size:.85rem;font-weight:800;
-  display:inline-flex;align-items:center;gap:5px
-}
-body.light .back-btn{color:#dc2626;background:rgba(239,68,68,.1)}
+.back-btn{cursor:pointer;border:1px solid rgba(236,72,153,.45);background:rgba(236,72,153,.14);color:#f472b6;padding:8px 14px;border-radius:10px;font-size:.85rem;font-weight:800;display:inline-flex;align-items:center;gap:5px}
+body.light .back-btn{color:#be185d;background:rgba(236,72,153,.1)}
 
 .pgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
-.pitem{position:relative;width:112px;height:74px;border-radius:10px;overflow:hidden;border:1px solid var(--bd-glow);background:#000;cursor:pointer}
+.pitem{position:relative;width:118px;height:76px;border-radius:10px;overflow:hidden;border:1px solid var(--bd-glow);background:#000;cursor:pointer}
 .pitem img{width:100%;height:100%;object-fit:cover}
-.pcrop{position:absolute;bottom:3px;left:3px;background:rgba(6,11,25,.9);color:#7dd3fc;font-size:.6rem;font-weight:700;padding:2px 5px;border-radius:5px}
+.pcrop{position:absolute;bottom:3px;left:3px;background:rgba(6,11,25,.9);color:#67e8f9;font-size:.6rem;font-weight:700;padding:2px 5px;border-radius:5px}
+.pauto{position:absolute;top:3px;left:3px;background:rgba(16,185,129,.92);color:#022c22;font-size:.58rem;font-weight:800;padding:1px 5px;border-radius:5px}
 .prot{position:absolute;bottom:3px;right:3px;background:rgba(16,185,129,.92);color:#022c22;border:none;font-size:.62rem;font-weight:800;padding:2px 5px;border-radius:5px;cursor:pointer}
 .prem{position:absolute;top:3px;right:3px;background:rgba(239,68,68,.92);color:#fff;border:none;width:19px;height:19px;border-radius:50%;cursor:pointer;font-weight:bold;line-height:1}
 
@@ -138,14 +162,14 @@ body.light .back-btn{color:#dc2626;background:rgba(239,68,68,.1)}
 .blur-ok{color:#10b981;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
 .blur-warn{color:#f59e0b;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.4)}
 .pbar{height:5px;width:100%;background:rgba(148,163,184,.2);border-radius:99px;overflow:hidden}
-.pfill{height:100%;width:0%;background:linear-gradient(90deg,#0ea5e9,#10b981);border-radius:99px;transition:width .25s ease}
+.pfill{height:100%;width:0%;background:linear-gradient(90deg,#00e5ff,#ec4899,#10b981);border-radius:99px;transition:width .25s ease}
 
 .dup-alert{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);color:#fbbf24;padding:9px 12px;border-radius:12px;font-size:.83rem;font-weight:700;margin-bottom:12px}
 body.light .dup-alert{color:#b45309}
 
 .rhdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.dbadge{background:rgba(14,165,233,.15);color:var(--sky);border:1px solid rgba(56,189,248,.38);padding:3px 12px;border-radius:999px;font-weight:700;font-size:.78rem}
-.export-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.dbadge{background:rgba(0,229,255,.14);color:#22d3ee;border:1px solid rgba(0,229,255,.38);padding:3px 12px;border-radius:999px;font-weight:700;font-size:.78rem}
+body.light .dbadge{color:#0284c7}
 
 .flist{display:flex;flex-direction:column;gap:9px}
 .frow{display:grid;grid-template-columns:225px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:10px 12px}
@@ -160,56 +184,45 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sky);border-colo
 .strip-img{max-width:100%;max-height:44px;object-fit:contain;border-radius:7px;border:1px solid var(--bd-glow);background:#fff;align-self:flex-start}
 .dmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.74rem;font-weight:700;padding-left:2px}
 .dcount{color:#10b981}.dcount.warn{color:#f59e0b}
-.dgroup{color:var(--sky);background:rgba(14,165,233,.14);padding:2px 8px;border-radius:6px}
-.cbtn{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:none;border-radius:9px;padding:9px 15px;font-size:.85rem;font-weight:700;cursor:pointer;min-width:94px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
-.cbtn.ok{background:linear-gradient(135deg,#10b981,#059669)!important}
+.dgroup{color:#22d3ee;background:rgba(0,229,255,.12);padding:2px 8px;border-radius:6px}
+body.light .dgroup{color:#0284c7}
+.cbtn{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:9px;padding:9px 15px;font-size:.85rem;font-weight:700;cursor:pointer;min-width:94px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.cbtn.ok{background:linear-gradient(135deg,#10b981,#06b6d4)!important}
 
 .fam-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .fam-tab{cursor:pointer;border:1px solid var(--bd-glow);background:var(--card);color:var(--tx);padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700}
-.fam-tab.on{background:linear-gradient(135deg,#10b981,#0d9488);border-color:#10b981;color:#fff}
+.fam-tab.on{background:linear-gradient(135deg,#10b981,#06b6d4);border-color:#10b981;color:#fff}
 .mcard{border:1px solid var(--bd-glow);border-radius:16px;overflow:hidden;background:var(--card);margin-bottom:12px}
-.mcard-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;background:rgba(14,165,233,.1);cursor:pointer}
+.mcard-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;background:rgba(0,229,255,.08);cursor:pointer}
 .mcard-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:.98rem}
-.snum{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:8px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:.82rem;font-weight:800}
-.mcard-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.77rem;color:var(--sky);font-weight:600;align-items:center}
+.snum{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:8px;background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;font-size:.82rem;font-weight:800}
+.mcard-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.77rem;color:#38bdf8;font-weight:600;align-items:center}
 .mcard-body{padding:12px;border-top:1px solid var(--bd)}
 
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
 .stat-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 12px;text-align:center}
-.stat-val{font-size:1.55rem;font-weight:800;color:var(--sky);line-height:1.2}
-.stat-val.g{color:var(--ac)}.stat-val.r{color:var(--err)}.stat-val.a{color:var(--warn)}
+.stat-val{font-size:1.55rem;font-weight:800;color:#22d3ee;line-height:1.2}
+.stat-val.g{color:var(--ac)}.stat-val.r{color:var(--pink)}.stat-val.a{color:var(--warn)}
 .stat-lbl{font-size:.78rem;color:var(--mu);font-weight:600;margin-top:4px}
 
 .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .filter-bar input{flex:1;min-width:190px}
 .hitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--bd);margin-top:8px;flex-wrap:wrap;font-size:.85rem}
-
-.raw{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
-.raw textarea{width:100%;min-height:95px;margin-top:8px}
-.lclist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.lcitem{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--inp);border:1px solid var(--bd);padding:6px 10px;border-radius:8px;font-size:.85rem;word-break:break-word}
 .session-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .sm{color:var(--mu);font-size:.78rem}
 
-.modal{position:fixed;inset:0;background:rgba(3,7,18,.92);backdrop-filter:blur(10px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
-.cbox{position:relative;max-width:96vw;max-height:74vh;overflow:hidden;border:1px solid rgba(56,189,248,.5);border-radius:12px;background:#000;touch-action:none}
+.modal{position:fixed;inset:0;background:rgba(2,4,10,.94);backdrop-filter:blur(10px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.cbox{position:relative;max-width:96vw;max-height:74vh;overflow:hidden;border:1px solid rgba(0,229,255,.5);border-radius:12px;background:#000;touch-action:none}
 .cbox canvas{display:block;max-width:96vw;max-height:74vh;cursor:crosshair}
-.macts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cam-box{position:relative;width:min(94vw,640px);max-height:72vh;border-radius:16px;overflow:hidden;border:2px solid rgba(0,229,255,.55);background:#000}
+.cam-box video{display:block;width:100%;max-height:72vh;object-fit:contain}
+.cam-guide{position:absolute;inset:8%;border:2px dashed rgba(16,185,129,.75);border-radius:12px;pointer-events:none}
+.macts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#10b981,#0d9488);color:#fff;font-weight:800;font-size:.86rem;padding:9px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.2s;z-index:1000}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;font-weight:800;font-size:.86rem;padding:9px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.2s;z-index:1000}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .hide{display:none!important}
 footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
-
-#printSheet{display:none}
-@media print{
-  body *{visibility:hidden}
-  #printSheet,#printSheet *{visibility:visible}
-  #printSheet{display:block;position:absolute;left:0;top:0;width:100%;padding:24px;background:#fff;color:#000;font-family:"Hind Siliguri",sans-serif}
-  #printSheet table{width:100%;border-collapse:collapse;margin-top:14px}
-  #printSheet th,#printSheet td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;font-size:14px}
-  #printSheet th{background:#f1f5f9;width:36%}
-}
 @media(max-width:680px){.frow{grid-template-columns:1fr;gap:7px}.cbtn{width:100%;padding:9px}}
 </style>
 </head>
@@ -221,9 +234,10 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ লাইট মোড</button>
     <h1 class="btitle">
       <span class="bicon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="2.5"/></svg>
       </span>
-      <span class="grad">আকাশ স্মার্ট স্ক্যানার প্রো</span>
+      <span class="bdiv"></span>
+      <span class="grad">আকাশ স্মার্ট স্ক্যানার</span>
     </h1>
     <div class="bcredit">✨ Made by আকাশ from মানিকগঞ্জ</div>
   </header>
@@ -246,12 +260,13 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
     <button id="gateBtn" class="btn btn-g" style="width:100%" onclick="verifyAndEnter()">🔓 যাচাই করে প্রবেশ করুন</button>
     <div id="gateErr" class="gate-err hide"></div>
     <div class="gate-help">
-      <b>ফ্রি Key পেতে:</b> <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#0ea5e9">aistudio.google.com/apikey</a>-এ গিয়ে <b>Create API Key</b> করুন।
+      <b>ফ্রি Key পেতে:</b> <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#22d3ee">aistudio.google.com/apikey</a>-এ গিয়ে <b>Create API Key</b> করুন।
     </div>
   </div>
 
   <!-- MAIN APPLICATION -->
   <div id="appMain" class="hide">
+    <input type="file" id="ciFallback" accept="image/*" capture="environment" hidden onchange="onFiles(this.files)"/>
 
     <!-- PAGE 1: HOME / UPLOAD + DASHBOARD + HISTORY -->
     <div id="homeArea">
@@ -261,12 +276,11 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
         <button id="ntHist" class="ntab" onclick="switchTab('hist')">🕒 হিস্ট্রি ও সার্চ</button>
       </nav>
 
-      <!-- HOME SCAN UPLOAD VIEW -->
       <div id="viewScan">
         <div class="panel">
           <div id="dz" class="dz">
-            <div class="utitle">📸 ছবি বা PDF দিন (Ctrl+V পেস্ট) — নতুন পেজে অটো স্ক্যান হবে!</div>
-            <div id="modeDesc" class="usub">ছবি দিলেই আলাদা রেজাল্ট পেজে অটোমেটিক চলে যাবে</div>
+            <div class="utitle">📸 ছবি বা PDF দিন (Ctrl+V পেস্ট) — বাড়তি অংশ অটো ক্রপ হয়ে দ্রুত স্ক্যান হবে!</div>
+            <div id="modeDesc" class="usub">ক্রপ ছাড়াই ছবি দিন — অপ্রয়োজনীয় ব্যাকগ্রাউন্ড অটোমেটিক বাদ দিয়ে দ্রুত ডাটা বের করবে</div>
 
             <div class="pmode-bar">
               <button id="pmSingle" class="mbtn active" onclick="setScanType('single')">👤 ১ জন</button>
@@ -274,7 +288,7 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
             </div>
 
             <div class="opts-row">
-              <label><input type="checkbox" id="optTrim" checked/><span>✂️ অটো বর্ডার ক্রপ</span></label>
+              <label><input type="checkbox" id="optTrim" checked/><span>✂️ স্মার্ট অটো ডকুমেন্ট ক্রপ (ব্যাকগ্রাউন্ড বাদ)</span></label>
               <label><input type="checkbox" id="optEnh"/><span>✨ অটো ইমেজ এনহ্যান্স</span></label>
             </div>
 
@@ -284,11 +298,10 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
                 ছবি / PDF আপলোড
                 <input type="file" id="fi" accept="image/*,.pdf,application/pdf" multiple hidden onchange="onFiles(this.files)"/>
               </label>
-              <label class="btn btn-b">
+              <button type="button" class="btn btn-b" onclick="openLiveCamera()">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                 ক্যামেরা
-                <input type="file" id="ci" accept="image/*" capture="environment" hidden onchange="onFiles(this.files)"/>
-              </label>
+              </button>
             </div>
           </div>
         </div>
@@ -346,9 +359,8 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
       </div>
     </div>
 
-    <!-- PAGE 2: DEDICATED SCAN RESULTS SUB-PAGE (Opens Automatically on Upload!) -->
+    <!-- PAGE 2: DEDICATED RESULTS PAGE (STRICTLY FIELDS 1-8 ONLY) -->
     <div id="viewResult" class="hide">
-      <!-- Top Bar with Back on Left & Upload More on Right -->
       <div class="res-topbar">
         <div class="res-top-left">
           <button class="back-btn" onclick="goBackHome(true)">⬅️ ব্যাক</button>
@@ -358,16 +370,12 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
             📁 আরও ছবি
             <input type="file" id="fi2" accept="image/*,.pdf,application/pdf" multiple hidden onchange="onFiles(this.files)"/>
           </label>
-          <label class="mbtn active" style="cursor:pointer">
-            📷 ক্যামেরা
-            <input type="file" id="ci2" accept="image/*" capture="environment" hidden onchange="onFiles(this.files)"/>
-          </label>
+          <button type="button" class="mbtn active" onclick="openLiveCamera()">📷 ক্যামেরা</button>
           <button id="dbtn" class="mbtn pill" onclick="startScan(true)" title="অস্পষ্ট ছবির জন্য গভীর স্ক্যান">🎯 ডিপ</button>
           <button id="rotTopBtn" class="mbtn pill" onclick="rotateImg(0,true)" title="৯০° ঘোরান">↻ ৯০°</button>
         </div>
       </div>
 
-      <!-- Live Progress & Thumbnail Strip -->
       <div id="resStatusCard" class="panel" style="padding:12px">
         <div id="sbar" class="sbar">
           <div id="pbar" class="pbar hide"><div id="pfill" class="pfill"></div></div>
@@ -375,6 +383,7 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <span id="stxt" class="stxt">স্ক্যান প্রস্তুত হচ্ছে...</span>
               <span id="blurBadge" class="blur-pill hide"></span>
+              <span id="cropBadge" class="blur-pill hide"></span>
             </div>
             <button id="sbtn" class="mbtn pill" onclick="startScan(false)">⚡ আবার স্ক্যান</button>
           </div>
@@ -382,7 +391,7 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
         <div id="pgrid" class="pgrid hide"></div>
       </div>
 
-      <!-- FAMILY SERIAL RESULTS -->
+      <!-- FAMILY SERIAL RESULTS (1-8 ONLY) -->
       <div id="famPanel" class="panel hide">
         <div class="rhdr">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -390,9 +399,6 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
             <span id="famCountBadge" class="dbadge">০ জন</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="mbtn pill" onclick="exportFamilyExcel()">📊 Excel</button>
-            <button class="mbtn pill" onclick="exportFamilyWord()">📝 Word</button>
-            <button class="mbtn pill" onclick="exportFamilyPdf()">📄 PDF</button>
             <button class="mbtn pill" onclick="toggleAllFamily()">📂 সব খুলুন/বন্ধ</button>
             <button class="mbtn danger" onclick="clearFamily()">🧹 মুছুন</button>
           </div>
@@ -401,7 +407,7 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
         <div id="famList"></div>
       </div>
 
-      <!-- SINGLE PERSON RESULTS -->
+      <!-- SINGLE PERSON RESULTS (STRICTLY 1-8 ONLY) -->
       <div id="rpanel" class="panel hide">
         <div class="rhdr">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -415,57 +421,55 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
         </div>
 
         <div id="dupWarn" class="dup-alert hide"></div>
-
-        <div class="export-row">
-          <button class="mbtn pill" onclick="copyAllInfo()">📑 সম্পূর্ণ তথ্য কপি</button>
-          <button class="mbtn pill" onclick="exportSingleExcel()">📊 Excel (.csv)</button>
-          <button class="mbtn pill" onclick="exportSingleWord()">📝 Word (.doc)</button>
-          <button class="mbtn pill" onclick="exportSinglePdf()">📄 PDF</button>
-        </div>
-
         <div id="flist" class="flist"></div>
-        <div class="raw">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-            <strong style="font-size:.88rem">📝 সম্পূর্ণ সারসংক্ষেপ</strong>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button class="mbtn pill" onclick="tgLine()">📃 লাইন বাই লাইন</button>
-              <button class="mbtn pill" id="crawBtn" onclick="copyRaw()">📋 টেক্সট কপি</button>
-            </div>
-          </div>
-          <textarea id="rawTa" placeholder="সব তথ্য এখানে একসাথে দেখা যাবে..."></textarea>
-          <div id="lclist" class="lclist hide"></div>
-        </div>
       </div>
     </div>
   </div>
 
-  <footer>Made by আকাশ from মানিকগঞ্জ • সুরক্ষিত স্মার্ট ডকুমেন্ট স্ক্যানার</footer>
+  <footer>Made by আকাশ from মানিকগঞ্জ • আকাশ স্মার্ট স্ক্যানার</footer>
 </div>
 
+<!-- In-App Portrait-Safe Live Camera Modal -->
+<div id="camModal" class="modal hide">
+  <div class="sm" style="color:#e2e8f0;font-weight:700">📷 ডকুমেন্টটি ফ্রেমে রাখুন (বাড়তি অংশ অটো ক্রপ হবে)</div>
+  <div class="cam-box">
+    <video id="camVid" autoplay playsinline muted></video>
+    <div class="cam-guide"></div>
+  </div>
+  <div class="macts">
+    <button class="btn btn-g" onclick="snapLiveCamera()">📸 ছবি তুলুন</button>
+    <button class="btn" onclick="closeLiveCamera()">❌ বন্ধ</button>
+  </div>
+</div>
+
+<!-- Crop & Rotate Modal -->
 <div id="cmod" class="modal hide">
   <div class="sm" style="color:#e2e8f0;font-weight:700">✂️ অংশ সিলেক্ট করুন অথবা ↻ ৯০° ঘুরিয়ে স্ক্যান করুন</div>
   <div class="cbox"><canvas id="ccvs"></canvas></div>
   <div class="macts">
     <button class="mbtn active" onclick="rotateInModal()">↻ ৯০° ঘোরান</button>
     <button class="mbtn emerald" onclick="applyCropAndScan()">✅ স্ক্যান করুন</button>
+    <button id="origCropBtn" class="mbtn pill hide" onclick="useOriginalInCrop()">🖼️ মূল ছবি</button>
     <button class="mbtn pill" onclick="resetCropSel()">🔄 সিলেকশন মুছুন</button>
     <button class="mbtn pill" onclick="closeCrop()">❌ বন্ধ</button>
   </div>
 </div>
 
 <div id="toast" class="toast">✅ কপি হয়েছে!</div>
-<div id="printSheet"></div>
 
 <script>
 const KS="akash_scanner_gemini_key_v1",HS="akash_scanner_history_v1",SS="akash_scanner_stats_v1",TS="akash_scanner_theme_v1";
 let apiKey="",serverMode=false,scanType="single",imgs=[],fields=[],familyMembers=[],activeFamIdx=0,allFamOpen=false;
 let pdfLoaded=false,cropIdx=0,cropImgObj=null,cropRect=null,dragStart=null,scaleRatio=1,lastBrnStrip="",workingFastModel="",stepCopyIdx=0;
+let camStream=null;
 const $=id=>document.getElementById(id);
 
 window.addEventListener("DOMContentLoaded",async()=>{
   initTheme();rHist();renderDash();setupDnD();setupCropCanvas();
-  window.addEventListener("keydown",e=>{if(e.key==="Escape")closeCrop()});
+  window.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCrop();closeLiveCamera()}});
   window.addEventListener("popstate",()=>{if(!$("viewResult").classList.contains("hide"))goBackHome(false)});
+  window.addEventListener("focus",resetViewport);
+  window.addEventListener("orientationchange",resetViewport);
   const saved=localStorage.getItem(KS)||"";
   if(saved){apiKey=saved;unlockApp()}
   const hasServer=await checkServerHealth();
@@ -479,6 +483,15 @@ window.addEventListener("DOMContentLoaded",async()=>{
   }
 });
 
+function resetViewport(){
+  const vp=document.querySelector('meta[name="viewport"]');
+  if(vp){
+    vp.setAttribute("content","width=device-width,initial-scale=1.0,maximum-scale=1.0");
+    setTimeout(()=>vp.setAttribute("content","width=device-width,initial-scale=1.0,maximum-scale=5.0"),120);
+  }
+  if(screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock()}catch(_){}}
+}
+
 async function checkServerHealth(){
   try{
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),900);
@@ -486,25 +499,45 @@ async function checkServerHealth(){
   }catch(_){return false}
 }
 
-/* Sub-Page Navigation (Home <-> Dedicated Result Page) */
+async function openLiveCamera(){
+  if(!apiKey&&!serverMode)return lockApp("আগে API Key দিয়ে প্রবেশ করুন।");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("ciFallback").click();return}
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    $("camVid").srcObject=camStream;$("camModal").classList.remove("hide");
+  }catch(_){$("ciFallback").click()}
+}
+
+function closeLiveCamera(){
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
+  const vid=$("camVid");if(vid)vid.srcObject=null;
+  $("camModal").classList.add("hide");
+}
+
+async function snapLiveCamera(){
+  const vid=$("camVid");if(!vid.videoWidth||!vid.videoHeight)return;
+  const c=document.createElement("canvas");c.width=vid.videoWidth;c.height=vid.videoHeight;
+  c.getContext("2d").drawImage(vid,0,0,c.width,c.height);
+  closeLiveCamera();openResultPage();
+  setLoad(true,25,"✂️ স্মার্ট অটো ক্রপ ও ছবি প্রস্তুত হচ্ছে...");
+  const entry=buildImgEntry(c);
+  showBlurStatus(entry.sharpness);showCropStatus(entry.croppedPct);
+  if(scanType==="family"){imgs=[...imgs,entry];rPrev();openResultPage();await scanFamilyBatch([entry])}
+  else{imgs=[entry];rPrev();openResultPage();await startScan(false)}
+}
+
 function openResultPage(){
-  $("homeArea").classList.add("hide");
-  $("viewResult").classList.remove("hide");
+  $("homeArea").classList.add("hide");$("viewResult").classList.remove("hide");
   $("rotTopBtn").classList.toggle("hide",imgs.length===0);
   $("dbtn").classList.toggle("hide",imgs.length===0);
   $("sbtn").classList.toggle("hide",imgs.length===0);
-  if(location.hash!=="#result"){
-    try{history.pushState({page:"result"},"","#result")}catch(_){}
-  }
+  if(location.hash!=="#result"){try{history.pushState({page:"result"},"","#result")}catch(_){}}
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function goBackHome(fromBtn){
-  $("viewResult").classList.add("hide");
-  $("homeArea").classList.remove("hide");
-  if(fromBtn&&location.hash==="#result"){
-    try{history.back()}catch(_){location.hash=""}
-  }
+  $("viewResult").classList.add("hide");$("homeArea").classList.remove("hide");
+  if(fromBtn&&location.hash==="#result"){try{history.back()}catch(_){location.hash=""}}
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -570,8 +603,8 @@ function setScanType(st){
   $("pmSingle").className="mbtn"+(st==="single"?" active":"");
   $("pmFam").className="mbtn"+(st==="family"?" fam-active":"");
   $("modeDesc").textContent=st==="single"
-    ?"ছবি দিলেই আলাদা রেজাল্ট পেজে অটোমেটিক চলে যাবে"
-    :"একসাথে ৫–১০ জন ফ্যামিলি মেম্বারের ছবি দিন — নতুন পেজে সিরিয়াল অনুযায়ী সাজবে!";
+    ?"ক্রপ ছাড়াই ছবি দিন — অপ্রয়োজনীয় ব্যাকগ্রাউন্ড অটোমেটিক বাদ দিয়ে দ্রুত ডাটা বের করবে"
+    :"একসাথে ৫–১০ জন ফ্যামিলি মেম্বারের ছবি দিন — অটো ক্রপ হয়ে সিরিয়াল অনুযায়ী সাজবে!";
 }
 
 function toast(msg){
@@ -611,21 +644,147 @@ function showBlurStatus(score){
   else{el.className="blur-pill blur-ok";el.textContent=`✅ স্পষ্ট ছবি (${score})`}
 }
 
-function autoTrimCanvas(src){
-  if(!$("optTrim").checked||Math.min(src.width,src.height)<300)return src;
-  const sw=160,sh=160,c=document.createElement("canvas");c.width=sw;c.height=sh;
-  c.getContext("2d").drawImage(src,0,0,sw,sh);
-  const d=c.getContext("2d").getImageData(0,0,sw,sh).data;
-  const rowVar=y=>{let s=0,q=0;for(let x=0;x<sw;x++){const i=(y*sw+x)*4,v=.3*d[i]+.59*d[i+1]+.11*d[i+2];s+=v;q+=v*v}const m=s/sw;return q/sw-m*m};
-  const colVar=x=>{let s=0,q=0;for(let y=0;y<sh;y++){const i=(y*sw+x)*4,v=.3*d[i]+.59*d[i+1]+.11*d[i+2];s+=v;q+=v*v}const m=s/sh;return q/sh-m*m};
-  let top=0,bot=sh-1,left=0,right=sw-1;
-  while(top<sh*.22&&rowVar(top)<18)top++;while(bot>sh*.78&&rowVar(bot)<18)bot--;
-  while(left<sw*.22&&colVar(left)<18)left++;while(right>sw*.78&&colVar(right)<18)right--;
-  const sx=Math.floor((left/sw)*src.width),sy=Math.floor((top/sh)*src.height);
-  const cw=Math.max(100,Math.ceil(((right-left+1)/sw)*src.width)),ch=Math.max(100,Math.ceil(((bot-top+1)/sh)*src.height));
-  if(cw>=src.width*.94&&ch>=src.height*.94)return src;
+function showCropStatus(pct){
+  const el=$("cropBadge");
+  if(!pct||pct<=0){el.classList.add("hide");return}
+  el.classList.remove("hide");
+  el.className="blur-pill blur-ok";
+  el.textContent=`✂️ অটো-ক্রপ: ${toBn(pct)}% বাড়তি অংশ বাদ`;
+}
+
+/* Smart Document Boundary & Content Detector: removes table/bed/irrelevant background BEFORE upload */
+function smartAutoCropCanvas(src){
+  if(!$("optTrim").checked||Math.min(src.width,src.height)<220)return{canvas:src,croppedPct:0};
+  const maxS=240,sc=Math.min(maxS/src.width,maxS/src.height,1);
+  const w=Math.max(48,Math.round(src.width*sc)),h=Math.max(48,Math.round(src.height*sc));
+  const c=document.createElement("canvas");c.width=w;c.height=h;
+  const ctx=c.getContext("2d");ctx.drawImage(src,0,0,w,h);
+  const data=ctx.getImageData(0,0,w,h).data,N=w*h;
+
+  const L=new Float32Array(N);
+  for(let i=0,j=0;i<data.length;i+=4,j++)L[j]=0.299*data[i]+0.587*data[i+1]+0.114*data[i+2];
+
+  const G=new Float32Array(N);
+  for(let y=1;y<h-1;y++){
+    const row=y*w;
+    for(let x=1;x<w-1;x++){
+      const idx=row+x;
+      G[idx]=Math.abs(L[idx+1]-L[idx-1])+Math.abs(L[idx+w]-L[idx-w]);
+    }
+  }
+
+  // Estimate outer border background color & variance
+  const bR=[],bG=[],bB=[],bL=[],padB=Math.max(2,Math.round(Math.min(w,h)*0.03));
+  let borderEdges=0,borderCount=0;
+  for(let y=0;y<h;y++){
+    for(let x=0;x<w;x++){
+      if(y<padB||y>=h-padB||x<padB||x>=w-padB){
+        const idx=y*w+x,p=idx*4;
+        bR.push(data[p]);bG.push(data[p+1]);bB.push(data[p+2]);bL.push(L[idx]);
+      }
+      if(y>0&&y<h-1&&x>0&&x<w-1&&(y<padB+2||y>=h-padB-2||x<padB+2||x>=w-padB-2)){
+        borderCount++;if(G[y*w+x]>28)borderEdges++;
+      }
+    }
+  }
+  // Already tightly cropped if strong edges/text sit right along the outer border
+  if(borderCount>0&&(borderEdges/borderCount)>0.22)return{canvas:src,croppedPct:0};
+
+  const med=arr=>{const a=arr.slice().sort((x,y)=>x-y);return a[a.length>>1]||0};
+  const mR=med(bR),mG=med(bG),mB=med(bB),mL=med(bL);
+  const madL=med(bL.map(v=>Math.abs(v-mL)));
+  const colorThresh=Math.max(28,madL*2.4+22);
+
+  // Foreground mask: color contrast from border OR bright paper surface OR sharp card/text edge
+  const mask=new Uint8Array(N);
+  for(let i=0;i<N;i++){
+    const p=i*4,r=data[p],g=data[p+1],b=data[p+2];
+    const dist=Math.abs(r-mR)+Math.abs(g-mG)+Math.abs(b-mB);
+    const sat=Math.max(r,g,b)-Math.min(r,g,b);
+    const isBrightPaper=(L[i]>mL+20&&sat<46&&L[i]>110);
+    if(dist>colorThresh||isBrightPaper||G[i]>32)mask[i]=1;
+  }
+
+  const dilate=(srcM,rad)=>{
+    const out=new Uint8Array(N);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      let hit=0;
+      for(let dy=-rad;dy<=rad&&!hit;dy++){const yy=y+dy;if(yy<0||yy>=h)continue;for(let dx=-rad;dx<=rad;dx++){const xx=x+dx;if(xx>=0&&xx<w&&srcM[yy*w+xx]){hit=1;break}}}
+      out[y*w+x]=hit;
+    }
+    return out;
+  };
+  const erode=(srcM,rad)=>{
+    const out=new Uint8Array(N);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      let all=1;
+      for(let dy=-rad;dy<=rad&&all;dy++){const yy=y+dy;if(yy<0||yy>=h){all=0;break}for(let dx=-rad;dx<=rad;dx++){const xx=x+dx;if(xx<0||xx>=w||!srcM[yy*w+xx]){all=0;break}}}
+      out[y*w+x]=all;
+    }
+    return out;
+  };
+
+  // Close small gaps inside document & remove thin background noise specks
+  let clean=erode(dilate(mask,3),3);
+  clean=dilate(erode(clean,1),1);
+
+  // Connected component analysis to isolate the main card / certificate
+  const vis=new Uint8Array(N),q=new Int32Array(N),comps=[];
+  for(let i=0;i<N;i++){
+    if(!clean[i]||vis[i])continue;
+    let head=0,tail=0;q[tail++]=i;vis[i]=1;
+    let minX=w,maxX=0,minY=h,maxY=0,area=0,edgeSum=0;
+    while(head<tail){
+      const cur=q[head++],cy=(cur/w)|0,cx=cur-cy*w;
+      area++;if(G[cur]>25)edgeSum++;
+      if(cx<minX)minX=cx;if(cx>maxX)maxX=cx;
+      if(cy<minY)minY=cy;if(cy>maxY)maxY=cy;
+      if(cx>0&&clean[cur-1]&&!vis[cur-1]){vis[cur-1]=1;q[tail++]=cur-1}
+      if(cx<w-1&&clean[cur+1]&&!vis[cur+1]){vis[cur+1]=1;q[tail++]=cur+1}
+      if(cy>0&&clean[cur-w]&&!vis[cur-w]){vis[cur-w]=1;q[tail++]=cur-w}
+      if(cy<h-1&&clean[cur+w]&&!vis[cur+w]){vis[cur+w]=1;q[tail++]=cur+w}
+    }
+    const bw=maxX-minX+1,bh=maxY-minY+1;
+    if(area>=N*0.015&&bw>=w*0.12&&bh>=h*0.08){
+      const score=area*(1+Math.min(1.6,(edgeSum/area)*4.5));
+      comps.push({minX,maxX,minY,maxY,area,edgeSum,score});
+    }
+  }
+
+  if(!comps.length)return{canvas:src,croppedPct:0};
+  comps.sort((a,b)=>b.score-a.score);
+  const main=comps[0];
+  if(main.area<N*0.05)return{canvas:src,croppedPct:0};
+
+  // Merge nearby text-rich document blocks (helps white-on-white Birth Certificates)
+  let bMinX=main.minX,bMaxX=main.maxX,bMinY=main.minY,bMaxY=main.maxY;
+  const tolX=w*0.10,tolY=h*0.12;
+  for(let i=1;i<comps.length;i++){
+    const cp=comps[i];
+    if((cp.edgeSum/cp.area)>=0.09 && cp.minX>=bMinX-tolX && cp.maxX<=bMaxX+tolX && cp.minY>=bMinY-tolY && cp.maxY<=bMaxY+tolY){
+      bMinX=Math.min(bMinX,cp.minX);bMaxX=Math.max(bMaxX,cp.maxX);
+      bMinY=Math.min(bMinY,cp.minY);bMaxY=Math.max(bMaxY,cp.maxY);
+    }
+  }
+
+  // Add 5.5% safety margin so no border text/ID number is ever clipped
+  const bw=bMaxX-bMinX+1,bh=bMaxY-bMinY+1;
+  const padX=Math.max(4,Math.round(bw*0.055)),padY=Math.max(4,Math.round(bh*0.055));
+  const x1=Math.max(0,bMinX-padX),y1=Math.max(0,bMinY-padY);
+  const x2=Math.min(w-1,bMaxX+padX),y2=Math.min(h-1,bMaxY+padY);
+  const cwRatio=(x2-x1+1)/w,chRatio=(y2-y1+1)/h,areaRatio=cwRatio*chRatio;
+
+  if(areaRatio>=0.88||cwRatio<0.22||chRatio<0.18)return{canvas:src,croppedPct:0};
+
+  const sx=Math.floor((x1/w)*src.width),sy=Math.floor((y1/h)*src.height);
+  const cw=Math.min(src.width-sx,Math.ceil(((x2-x1+1)/w)*src.width));
+  const ch=Math.min(src.height-sy,Math.ceil(((y2-y1+1)/h)*src.height));
+  if(cw<120||ch<120)return{canvas:src,croppedPct:0};
+
   const out=document.createElement("canvas");out.width=cw;out.height=ch;
-  out.getContext("2d").drawImage(src,sx,sy,cw,ch,0,0,cw,ch);return out;
+  out.getContext("2d").drawImage(src,sx,sy,cw,ch,0,0,cw,ch);
+  const croppedPct=Math.round((1-(cw*ch)/(src.width*src.height))*100);
+  return{canvas:out,croppedPct};
 }
 
 function applyEnhance(src){
@@ -636,18 +795,20 @@ function applyEnhance(src){
 }
 
 async function onFiles(fl){
+  resetViewport();
   if(!apiKey&&!serverMode)return lockApp("আগে API Key দিয়ে প্রবেশ করুন।");
   if(!fl||!fl.length)return;
   openResultPage();
-  setLoad(true,18,"🖼️ ছবি ও ঝাপসা যাচাই চলছে...");
+  setLoad(true,18,"✂️ স্মার্ট অটো ক্রপ ও ছবি যাচাই চলছে...");
   const batch=[];
   for(const f of fl){
     if(f.type==="application/pdf"||/\.pdf$/i.test(f.name))batch.push(...(await pdfToImgs(f)));
     else if(f.type.startsWith("image/"))batch.push(await prepImg(f));
   }
-  $("fi").value="";$("ci").value="";$("fi2").value="";$("ci2").value="";
+  $("fi").value="";$("ciFallback").value="";$("fi2").value="";
   if(!batch.length){setLoad(false,0,"❌ ছবি পড়া যায়নি");return}
   showBlurStatus(batch[0].sharpness);
+  showCropStatus(batch[0].croppedPct);
 
   if(scanType==="family"){
     imgs=[...imgs,...batch];rPrev();openResultPage();await scanFamilyBatch(batch);
@@ -669,18 +830,31 @@ function cropToEncoded(src,sx,sy,sw,sh,maxW,q){
   c.getContext("2d").drawImage(src,sx,sy,sw,sh,0,0,dw,dh);return encodeFast(c,q);
 }
 
-function buildImgEntry(rawSource){
-  let src=autoTrimCanvas(rawSource);
+function toBoundedCanvas(src,maxDim=3000){
+  let rw=src.width,rh=src.height;
+  if(rw>maxDim||rh>maxDim){if(rw>rh){rh=Math.round(rh*(maxDim/rw));rw=maxDim}else{rw=Math.round(rw*(maxDim/rh));rh=maxDim}}
+  const c=document.createElement("canvas");c.width=rw;c.height=rh;
+  c.getContext("2d").drawImage(src,0,0,rw,rh);return c;
+}
+
+function buildImgEntry(rawSource,skipAutoCrop=false){
+  const origCvs=toBoundedCanvas(rawSource,3000);
+  const auto=skipAutoCrop?{canvas:rawSource,croppedPct:0}:smartAutoCropCanvas(rawSource);
+  let src=auto.canvas;
   if($("optEnh").checked)src=applyEnhance(src);
-  const sharpness=calcSharpness(src),W=src.width,H=src.height;
-  const full=cropToEncoded(src,0,0,W,H,1050,.82);
+
+  const sharpness=calcSharpness(src),W=src.width,H=src.height,croppedPct=auto.croppedPct;
+  // When smart crop isolated the document cleanly, send 1 crisp high-focus image for faster upload & OCR
+  const full=croppedPct>=12
+    ?cropToEncoded(src,0,0,W,H,1200,.84)
+    :cropToEncoded(src,0,0,W,H,1050,.82);
+
   let zCore=null;
-  if(Math.max(W,H)>=850)zCore=cropToEncoded(src,Math.round(W*.03),Math.round(H*.16),Math.round(W*.94),Math.round(H*.56),1400,.88);
-  let rw=W,rh=H;
-  if(rw>3000||rh>3000){if(rw>rh){rh=Math.round(rh*(3000/rw));rw=3000}else{rw=Math.round(rw*(3000/rh));rh=3000}}
-  const rawCvs=document.createElement("canvas");rawCvs.width=rw;rawCvs.height=rh;
-  rawCvs.getContext("2d").drawImage(src,0,0,rw,rh);
-  return {u:full.u,b64:full.b64,mt:full.mt,zCore,rawCvs,sharpness};
+  if(croppedPct<12&&Math.max(W,H)>=850){
+    zCore=cropToEncoded(src,Math.round(W*.03),Math.round(H*.14),Math.round(W*.94),Math.round(H*.60),1400,.88);
+  }
+  const rawCvs=toBoundedCanvas(src,3000);
+  return {u:full.u,b64:full.b64,mt:full.mt,zCore,rawCvs,origCvs,sharpness,croppedPct};
 }
 
 async function prepImg(f){
@@ -698,7 +872,11 @@ function rotateCanvas90(srcCvs){
 
 async function rotateImg(idx,andScan){
   if(!imgs[idx])return;
-  imgs[idx]=buildImgEntry(rotateCanvas90(imgs[idx].rawCvs));
+  const oldOrig=imgs[idx].origCvs?rotateCanvas90(imgs[idx].origCvs):null;
+  const entry=buildImgEntry(rotateCanvas90(imgs[idx].rawCvs),true);
+  if(oldOrig)entry.origCvs=oldOrig;
+  entry.croppedPct=imgs[idx].croppedPct;
+  imgs[idx]=entry;
   rPrev();toast("ছবি ৯০° ঘোরানো হয়েছে!");
   if(andScan&&scanType==="single")await startScan(false);
 }
@@ -729,20 +907,37 @@ function rPrev(){
   const g=$("pgrid");g.innerHTML="";g.classList.toggle("hide",!imgs.length);
   imgs.forEach((im,i)=>{
     const d=document.createElement("div");d.className="pitem";d.onclick=()=>openCrop(i);
-    d.innerHTML=`<img src="${im.u}"/><span class="pcrop">✂️ ক্রপ</span><button class="prot" onclick="event.stopPropagation();rotateImg(${i},scanType==='single')">↻ ৯০°</button><button class="prem" onclick="event.stopPropagation();rmImg(${i})">×</button>`;
+    d.innerHTML=`<img src="${im.u}"/>${im.croppedPct>0?`<span class="pauto">-${toBn(im.croppedPct)}%</span>`:""}<span class="pcrop">✂️ ক্রপ</span><button class="prot" onclick="event.stopPropagation();rotateImg(${i},scanType==='single')">↻ ৯০°</button><button class="prem" onclick="event.stopPropagation();rmImg(${i})">×</button>`;
     g.appendChild(d);
   });
 }
 function rmImg(i){imgs.splice(i,1);rPrev();if(!imgs.length)goBackHome(true)}
+function clrImgs(){imgs=[];lastBrnStrip="";$("fi").value="";$("ciFallback").value="";$("fi2").value="";rPrev()}
 
-function openCrop(idx){cropIdx=idx;cropRect=null;dragStart=null;drawModalFromRaw();$("cmod").classList.remove("hide")}
-function drawModalFromRaw(){
-  const src=imgs[cropIdx].rawCvs;cropImgObj=src;
+function openCrop(idx){
+  cropIdx=idx;cropRect=null;dragStart=null;
+  $("origCropBtn").classList.toggle("hide",!(imgs[idx]&&imgs[idx].croppedPct>0&&imgs[idx].origCvs));
+  drawModalFromRaw(imgs[idx].rawCvs);$("cmod").classList.remove("hide");
+}
+function useOriginalInCrop(){
+  const im=imgs[cropIdx];if(!im||!im.origCvs)return;
+  cropRect=null;dragStart=null;drawModalFromRaw(im.origCvs);
+  $("origCropBtn").classList.add("hide");
+  toast("মূল ছবি লোড হয়েছে — প্রয়োজন অনুযায়ী ক্রপ করুন");
+}
+function drawModalFromRaw(srcCanvas){
+  const src=srcCanvas||imgs[cropIdx].rawCvs;cropImgObj=src;
   const maxW=Math.min(window.innerWidth*.92,820),maxH=window.innerHeight*.70;
   scaleRatio=Math.min(maxW/src.width,maxH/src.height,1);
   const c=$("ccvs");c.width=Math.round(src.width*scaleRatio);c.height=Math.round(src.height*scaleRatio);drawCropCanvas();
 }
-function rotateInModal(){imgs[cropIdx]=buildImgEntry(rotateCanvas90(imgs[cropIdx].rawCvs));cropRect=null;rPrev();drawModalFromRaw()}
+function rotateInModal(){
+  const rotated=rotateCanvas90(cropImgObj||imgs[cropIdx].rawCvs);
+  const oldOrig=imgs[cropIdx].origCvs?rotateCanvas90(imgs[cropIdx].origCvs):null;
+  imgs[cropIdx]=buildImgEntry(rotated,true);
+  if(oldOrig)imgs[cropIdx].origCvs=oldOrig;
+  cropRect=null;rPrev();drawModalFromRaw(imgs[cropIdx].rawCvs);
+}
 function closeCrop(){$("cmod").classList.add("hide")}
 function resetCropSel(){cropRect=null;drawCropCanvas()}
 
@@ -767,12 +962,23 @@ function setupCropCanvas(){
 }
 
 async function applyCropAndScan(){
-  if(!cropRect||cropRect.w<15||cropRect.h<15){closeCrop();return startScan(true)}
+  if(!cropRect||cropRect.w<15||cropRect.h<15){
+    if(cropImgObj&&imgs[cropIdx]&&cropImgObj!==imgs[cropIdx].rawCvs){
+      const entry=buildImgEntry(cropImgObj,true);
+      imgs[cropIdx]=entry;rPrev();showCropStatus(0);
+    }
+    closeCrop();
+    if(scanType==="family")return await scanFamilyBatch([imgs[cropIdx]]);
+    return await startScan(true);
+  }
   const sx=Math.round(cropRect.x/scaleRatio),sy=Math.round(cropRect.y/scaleRatio);
   const sw=Math.round(cropRect.w/scaleRatio),sh=Math.round(cropRect.h/scaleRatio);
   const c=document.createElement("canvas");c.width=sw;c.height=sh;
   c.getContext("2d").drawImage(cropImgObj,sx,sy,sw,sh,0,0,sw,sh);
-  const entry=buildImgEntry(c);imgs[cropIdx]=entry;closeCrop();rPrev();
+  const oldOrig=imgs[cropIdx]?.origCvs;
+  const entry=buildImgEntry(c,true);
+  if(oldOrig){entry.origCvs=oldOrig;entry.croppedPct=Math.max(1,Math.round((1-(sw*sh)/(oldOrig.width*oldOrig.height))*100))}
+  imgs[cropIdx]=entry;closeCrop();rPrev();showCropStatus(entry.croppedPct);
   if(scanType==="family")await scanFamilyBatch([entry]);else await startScan(true);
 }
 
@@ -830,13 +1036,13 @@ function cropBoxFromRaw(rawCvs,box){
 const TURBO_MODELS=[{id:"gemini-3.5-flash-lite",lvl:"low",ultra:false},{id:"gemini-3.8-flash",lvl:"low",ultra:false},{id:"gemini-4-hydrogen",lvl:"low",ultra:false},{id:"gemini-2.5-flash-lite",lvl:"budget0",ultra:false}];
 const DEEP_MODELS=[{id:"gemini-4-hydrogen",lvl:"low",ultra:true},{id:"gemini-3.8-flash",lvl:"low",ultra:true},{id:"gemini-3.5-flash-lite",lvl:"low",ultra:false}];
 
-const P1_PROMPT=`বাংলাদেশি জন্ম নিবন্ধন সনদ ও NID-এর দ্রুত ও নিখুঁত OCR করুন। ১ম ছবি পুরো ডকুমেন্ট, ২য় ছবিটি (থাকলে) মূল লেখার ২-গুণ জুম অংশ।
-1. ইংরেজি নামের বানান (name_en, father_name_en, mother_name_en): ছবিতে ইংরেজি থাকলে হুবহু; শুধু বাংলা থাকলে প্রচলিত বাংলাদেশি ইংরেজি বানান (Md., Mst., Akter, Hossain, Rahman, Molla, Khatun, Begum) দিন। ইংরেজি থাকলে বাংলা নামও (লাইলি, নিলুফা, তাসিন) সঠিকভাবে দিন।
-2. বাংলা অঙ্ক: '8'-এর মতো বদ্ধ দুই-গোল = বাংলা ৪ (=4, কখনোই 8 নয়! ১৪=14, ২০০৪=2004)। খোলা বাঁকা হুক = ৮ (=8)। ৫=5, ৬=6।
-3. জন্ম নিবন্ধন / আইডি নম্বর ("id_raw", "id_number_en") এবং জন্ম তারিখ ("dob_raw", "dob_en" DD/MM/YYYY) দিন। ১৭ ডিজিট নম্বর বাম থেকে ডানে গুনে লিখুন।
-4. নম্বরের [ymin, xmin, ymax, xmax] (0-1000) ১ম ছবির সাপেক্ষে "brn_box" ঘরে দিন।
-5. "extra_fields"-এ ঠিকানা ও বাকি তথ্য দিন।
-JSON: {"document_type":"","name_bn":"","name_en":"","father_name_bn":"","father_name_en":"","mother_name_bn":"","mother_name_en":"","dob_raw":"","dob_en":"","id_raw":"","id_number_en":"","brn_box":[0,0,0,0],"extra_fields":[{"key":"","value":""}]}`;
+const P1_PROMPT=`বাংলাদেশি জন্ম নিবন্ধন সনদ ও NID-এর দ্রুত ও নিখুঁত OCR করুন। ১ম ছবি মূল ডকুমেন্ট, ২য় ছবিটি (থাকলে) জুম অংশ।
+1. শুধু নিচের তথ্যগুলো দিন: নিজের নাম (বাংলা/English), বাবার নাম (বাংলা/English), মাতার নাম (বাংলা/English), জন্ম তারিখ ও জন্ম নিবন্ধন/NID নম্বর।
+2. বাংলা নাম থাকলে ইংরেজি বানান (Md., Mst., Akter, Hossain, Rahman, Molla, Khatun, Begum) দিন; ইংরেজি থাকলে বাংলা নামও (লাইলি, নিলুফা, তাসিন) সঠিকভাবে দিন।
+3. বাংলা অঙ্ক: '8'-এর মতো বদ্ধ দুই-গোল = বাংলা ৪ (=4, কখনোই 8 নয়! ১৪=14, ২০০৪=2004)। খোলা বাঁকা হুক = ৮ (=8)। ৫=5, ৬=6।
+4. জন্ম নিবন্ধন/আইডি নম্বর ("id_raw", "id_number_en") ও জন্ম তারিখ ("dob_raw", "dob_en" DD/MM/YYYY) দিন। ১৭ ডিজিট নম্বর গুনে লিখুন।
+5. নম্বরের [ymin, xmin, ymax, xmax] (0-1000) ১ম ছবির সাপেক্ষে "brn_box" ঘরে দিন।
+JSON: {"document_type":"","name_bn":"","name_en":"","father_name_bn":"","father_name_en":"","mother_name_bn":"","mother_name_en":"","dob_raw":"","dob_en":"","id_raw":"","id_number_en":"","brn_box":[0,0,0,0]}`;
 
 async function scanSingleEntryAI(entry,deep){
   const parts=[{text:P1_PROMPT},{inline_data:{mime_type:entry.mt,data:entry.b64}}];
@@ -856,9 +1062,8 @@ async function scanSingleEntryAI(entry,deep){
     }catch(_){}
   }
 
-  const ff=orderFields({nb:p.name_bn,ne:p.name_en,fb:p.father_name_bn,fe:p.father_name_en,mb:p.mother_name_bn,me:p.mother_name_en,dob:bestDob,id:bestId,ex:p.extra_fields});
-  const summary=ff.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n");
-  return {docType:p.document_type||"ডকুমেন্ট",fields:ff,summary,brnStrip,model:r1.model,idNo:bestId,dob:bestDob};
+  const ff=orderFields({nb:p.name_bn,ne:p.name_en,fb:p.father_name_bn,fe:p.father_name_en,mb:p.mother_name_bn,me:p.mother_name_en,dob:bestDob,id:bestId});
+  return {docType:p.document_type||"ডকুমেন্ট",fields:ff,brnStrip,model:r1.model,idNo:bestId,dob:bestDob};
 }
 
 async function startScan(deep=false){
@@ -872,8 +1077,8 @@ async function startScan(deep=false){
     const res=await scanSingleEntryAI(imgs[0],deep),ms=Math.round(performance.now()-t0);
     lastBrnStrip=res.brnStrip;
     checkDuplicateAndWarn(res.idNo,res.fields[0]?.value,res.dob);
-    showRes(res.docType,res.fields,res.summary);
-    saveHist(res.docType,res.fields,res.summary,res.idNo);
+    showRes(res.docType,res.fields);
+    saveHist(res.docType,res.fields,res.idNo,res.dob);
     recordStat({ok:true,docs:1,ms,model:res.model,label:`${res.fields[0]?.value||res.docType} (${(ms/1000).toFixed(1)}s)`});
     setLoad(false,100,`✅ সম্পন্ন! (${(ms/1000).toFixed(1)} সেকেন্ড)`);
   }catch(e){
@@ -907,7 +1112,7 @@ async function scanFamilyBatch(batch,deep=false){
         const title=nmBn||nmEn||`সদস্য ${num}`;
         familyMembers[slotIdx]={id:familyMembers[slotIdx].id,title,subtitle:nmEn&&nmBn?nmEn:"",dob:res.dob,idNo:res.idNo,docType:res.docType,fields:res.fields,brnStrip:res.brnStrip,loading:false};
         done++;renderFamily();
-        saveHist(`ফ্যামিলি: ${res.docType}`,res.fields,res.summary,res.idNo);
+        saveHist(`ফ্যামিলি: ${res.docType}`,res.fields,res.idNo,res.dob);
         recordStat({ok:true,docs:1,ms,model:res.model,label:`ফ্যামিলি #${num}: ${title}`});
       }catch(err){
         done++;familyMembers[slotIdx].title=`সদস্য ${toBn(num)} (ত্রুটি: ${err.message})`;familyMembers[slotIdx].loading=false;
@@ -924,48 +1129,9 @@ function checkDuplicateAndWarn(idNo,nameBn,dob){
   const box=$("dupWarn");
   if(!idNo&&!nameBn){box.classList.add("hide");return}
   const hist=JSON.parse(localStorage.getItem(HS)||"[]");
-  const dup=hist.find(h=>(idNo&&h.idNo&&h.idNo===idNo)||(nameBn&&dob&&h.tt===nameBn&&h.raw?.includes(dob)));
+  const dup=hist.find(h=>(idNo&&h.idNo&&h.idNo===idNo)||(nameBn&&dob&&h.tt===nameBn&&h.dob===dob));
   if(dup){box.textContent=`⚠️ ডুপ্লিকেট শনাক্ত: "${dup.tt}" (${dup.idNo||""}) পূর্বে ${dup.time||""} সময়ে স্ক্যান করা হয়েছিল!`;box.classList.remove("hide")}
   else box.classList.add("hide");
-}
-
-function dlBlob(content,mime,filename){
-  const b=new Blob([content],{type:mime}),a=document.createElement("a");
-  a.href=URL.createObjectURL(b);a.download=filename;a.click();URL.revokeObjectURL(a.href);
-}
-function csvCell(s){return `"${String(s||"").replace(/"/g,'""')}"`}
-
-function exportSingleExcel(){
-  const rows=[["ক্যাটাগরি","তথ্য"],...fields.filter(f=>(f.value||"").trim()).map(f=>[f.key,f.value])];
-  dlBlob("\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\n"),"text/csv;charset=utf-8",`scan_${Date.now()}.csv`);
-  toast("Excel ফাইল ডাউনলোড হয়েছে!");
-}
-function exportSingleWord(){
-  const tr=fields.filter(f=>(f.value||"").trim()).map(f=>`<tr><td style="font-weight:bold;border:1px solid #999;padding:6px">${esc(f.key)}</td><td style="border:1px solid #999;padding:6px">${esc(f.value)}</td></tr>`).join("");
-  dlBlob("\uFEFF"+`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"/></head><body><h2>আকাশ স্মার্ট স্ক্যানার প্রো — ${esc($("dbadge").textContent)}</h2><table style="border-collapse:collapse;width:100%">${tr}</table></body></html>`,"application/msword",`scan_${Date.now()}.doc`);
-  toast("Word ফাইল ডাউনলোড হয়েছে!");
-}
-function exportSinglePdf(){
-  const tr=fields.filter(f=>(f.value||"").trim()).map(f=>`<tr><th>${esc(f.key)}</th><td>${esc(f.value)}</td></tr>`).join("");
-  $("printSheet").innerHTML=`<h2>আকাশ স্মার্ট স্ক্যানার প্রো</h2><p>ধরন: ${esc($("dbadge").textContent)} • সময়: ${new Date().toLocaleString("bn-BD")}</p><table>${tr}</table>`;
-  window.print();
-}
-
-function exportFamilyExcel(){
-  const rows=[["ক্রমিক","নাম","ধরন","ক্যাটাগরি","তথ্য"]];
-  familyMembers.forEach((m,i)=>m.fields.filter(f=>(f.value||"").trim()).forEach(f=>rows.push([i+1,m.title,m.docType,f.key,f.value])));
-  dlBlob("\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\n"),"text/csv;charset=utf-8",`family_${familyMembers.length}.csv`);
-  toast("ফ্যামিলি Excel ডাউনলোড হয়েছে!");
-}
-function exportFamilyWord(){
-  const secs=familyMembers.map((m,i)=>`<h3>${i+1}. ${esc(m.title)}</h3><table style="border-collapse:collapse;width:100%;margin-bottom:14px">`+m.fields.filter(f=>(f.value||"").trim()).map(f=>`<tr><td style="font-weight:bold;border:1px solid #999;padding:5px">${esc(f.key)}</td><td style="border:1px solid #999;padding:5px">${esc(f.value)}</td></tr>`).join("")+`</table>`).join("");
-  dlBlob("\uFEFF"+`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"/></head><body><h2>ফ্যামিলি তালিকা (${familyMembers.length} জন)</h2>${secs}</body></html>`,"application/msword",`family_${familyMembers.length}.doc`);
-  toast("ফ্যামিলি Word ডাউনলোড হয়েছে!");
-}
-function exportFamilyPdf(){
-  const secs=familyMembers.map((m,i)=>`<h3>${i+1}. ${esc(m.title)}</h3><table>`+m.fields.filter(f=>(f.value||"").trim()).map(f=>`<tr><th>${esc(f.key)}</th><td>${esc(f.value)}</td></tr>`).join("")+`</table>`).join("");
-  $("printSheet").innerHTML=`<h2>আকাশ স্মার্ট স্ক্যানার প্রো — ফ্যামিলি তালিকা (${familyMembers.length} জন)</h2>${secs}`;
-  window.print();
 }
 
 function renderFamily(){
@@ -1052,7 +1218,6 @@ async function copyNextStep(){
   if(await writeClipRaw(cur.value.trim()))toast(`কপি হয়েছে: ${cur.key}`);
   stepCopyIdx=(stepCopyIdx+1)%items.length;updateNextBtn();
 }
-function copyAllInfo(){cp(fields.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n"))}
 
 function pickDob(raw,en){return /[০-৯]/.test(raw||"")?raw:(en||raw||"")}
 function pickId(raw,en){
@@ -1060,29 +1225,24 @@ function pickId(raw,en){
   if(e.length===17&&r.length!==17)return e;if(r.length===17&&e.length!==17)return r;
   if(/[০-৯]/.test(raw||"")&&r.length>=e.length)return r;return e||r||en||raw||"";
 }
-function noGapDigits(s){let v=String(s||"");while(/(\d)\s+(\d)/.test(v))v=v.replace(/(\d)\s+(\d)/g,"$1$2");return v}
 
-function orderFields({nb,ne,fb,fe,mb,me,dob,id,ex}){
-  const f=[],blk=v=>!v||/^(n\/a|none|null|নেই|পাওয়া যায়নি|-)$/i.test(v.trim());
+/* Strictly ONLY Fields 1 through 8 */
+function orderFields({nb,ne,fb,fe,mb,me,dob,id}){
+  const blk=v=>!v||/^(n\/a|none|null|নেই|পাওয়া যায়নি|-)$/i.test(v.trim());
   nb=blk(nb)?"":nb.trim();ne=blk(ne)?"":ne.trim();if(!ne&&nb)ne=bn2en(nb);if(!nb&&ne)nb=en2bn(ne);
   fb=blk(fb)?"":fb.trim();fe=blk(fe)?"":fe.trim();if(!fe&&fb)fe=bn2en(fb);if(!fb&&fe)fb=en2bn(fe);
   mb=blk(mb)?"":mb.trim();me=blk(me)?"":me.trim();if(!me&&mb)me=bn2en(mb);if(!mb&&me)mb=en2bn(me);
   const cd=fmtDate(dob||""),ci=toEn(id||"").replace(/\s+/g,"").trim();
-  f.push({key:"১. নিজের নাম (বাংলা)",value:nb,rt:"pri"},{key:"২. নিজের নাম (English)",value:ne,rt:"ens"},
-         {key:"৩. বাবার নাম (বাংলা)",value:fb,rt:"pri"},{key:"৪. বাবার নাম (English)",value:fe,rt:"ens"},
-         {key:"৫. মাতার নাম (বাংলা)",value:mb,rt:"pri"},{key:"৬. মাতার নাম (English)",value:me,rt:"ens"},
-         {key:"৭. জন্ম তারিখ (DD/MM/YYYY)",value:cd,rt:"pri",isDob:1},{key:"৮. জন্ম নিবন্ধন / আইডি নম্বর",value:ci,rt:"pri",isId:1});
-  const m=cd.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if(m){const age=calcAge(new Date(+m[3],+m[2]-1,+m[1]));if(age)f.push({key:"৯. বয়স (অটো হিসাব)",value:age,rt:"pri"})}
-  const seen=new Set(f.map(x=>(x.value||"").toLowerCase().trim()).filter(Boolean));
-  if(Array.isArray(ex))for(const it of ex){
-    if(!it?.value||!String(it.value).trim())continue;
-    const k=String(it.key||"তথ্য").trim();
-    let v=fmtDate(toEn(String(it.value).trim()));
-    if(/নম্বর|নং|no|number|nid|pin|পিন|আইডি|id|phone|মোবাইল|কোড|code|রেজি/i.test(k))v=v.replace(/\s+/g,"").trim();else v=noGapDigits(v);
-    if(seen.has(v.toLowerCase().trim()))continue;seen.add(v.toLowerCase().trim());f.push({key:k,value:v});
-  }
-  return f;
+  return [
+    {key:"১. নিজের নাম (বাংলা)",value:nb,rt:"pri"},
+    {key:"২. নিজের নাম (English)",value:ne,rt:"ens"},
+    {key:"৩. বাবার নাম (বাংলা)",value:fb,rt:"pri"},
+    {key:"৪. বাবার নাম (English)",value:fe,rt:"ens"},
+    {key:"৫. মাতার নাম (বাংলা)",value:mb,rt:"pri"},
+    {key:"৬. মাতার নাম (English)",value:me,rt:"ens"},
+    {key:"৭. জন্ম তারিখ (DD/MM/YYYY)",value:cd,rt:"pri",isDob:1},
+    {key:"৮. জন্ম নিবন্ধন / আইডি নম্বর",value:ci,rt:"pri",isId:1}
+  ];
 }
 
 const pad=n=>String(n).padStart(2,"0"),toEn=s=>String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),toBn=s=>String(s||"").replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
@@ -1133,17 +1293,10 @@ function en2bn(t){
   }).join(" ");
 }
 
-function calcAge(d){
-  const n=new Date();if(!d||isNaN(d)||d>n)return null;
-  let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),dd=n.getDate()-d.getDate();
-  if(dd<0){m--;dd+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}
-  return `${y} Years, ${m} Months, ${dd} Days`;
-}
-
-function showRes(dt,fs,raw){
+function showRes(dt,fs){
   $("famPanel").classList.add("hide");stepCopyIdx=0;
-  fields=fs.map(x=>({...x}));$("dbadge").textContent=dt;$("rawTa").value=raw;
-  $("rpanel").classList.remove("hide");rFields();rLines(raw);updateNextBtn();
+  fields=fs.map(x=>({...x}));$("dbadge").textContent=dt;
+  $("rpanel").classList.remove("hide");rFields();updateNextBtn();
 }
 
 function autoH(el){el.style.height="auto";el.style.height=Math.max(38,el.scrollHeight)+"px"}
@@ -1180,22 +1333,10 @@ function rFields(){
   });
 }
 
-function rLines(raw){
-  const b=$("lclist");b.innerHTML="";
-  (raw||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach(ln=>{
-    const d=document.createElement("div");d.className="lcitem";
-    const s=document.createElement("span");s.textContent=ln;
-    const bt=document.createElement("button");bt.className="cbtn";bt.style.minWidth="75px";bt.style.padding="5px 10px";bt.textContent="Copy";bt.onclick=()=>cp(ln,bt);
-    d.append(s,bt);b.appendChild(d);
-  });
-}
-function tgLine(){$("lclist").classList.toggle("hide")}
-
 async function cp(txt,btn){
   const ok=await writeClipRaw(txt);
   if(ok){toast("কপি হয়েছে!");if(btn){const o=btn.textContent;btn.textContent="✅ কপি!";btn.classList.add("ok");setTimeout(()=>{btn.textContent=o;btn.classList.remove("ok")},1100)}}
 }
-function copyRaw(){cp($("rawTa").value,$("crawBtn"))}
 
 function getStats(){return JSON.parse(localStorage.getItem(SS)||'{"total":0,"ok":0,"fail":0,"docs":0,"totalMs":0,"lastModel":"-","logs":[]}')}
 function recordStat({ok,docs,ms,model,label}){
@@ -1216,9 +1357,9 @@ function renderDash(){
 }
 function resetStats(){localStorage.removeItem(SS);renderDash();toast("পরিসংখ্যান রিসেট হয়েছে!")}
 
-function saveHist(dt,fs,raw,idNo){
+function saveHist(dt,fs,idNo,dob){
   const h=JSON.parse(localStorage.getItem(HS)||"[]"),tt=fs.find(f=>f.value&&/নাম|name/i.test(f.key))?.value||dt;
-  h.unshift({dt,tt,fs,raw,idNo:idNo||"",time:new Date().toLocaleString("bn-BD")});
+  h.unshift({dt,tt,fs,idNo:idNo||"",dob:dob||"",time:new Date().toLocaleString("bn-BD")});
   if(h.length>25)h.pop();localStorage.setItem(HS,JSON.stringify(h));rHist();
 }
 function rHist(){
@@ -1248,7 +1389,8 @@ function ldHist(i){
     openResultPage();
     setLoad(false,100,`📂 সংরক্ষিত ডকুমেন্ট (${h[i].time||""})`);
     $("blurBadge").classList.add("hide");
-    showRes(h[i].dt,h[i].fs,h[i].raw);
+    $("cropBadge").classList.add("hide");
+    showRes(h[i].dt,h[i].fs.slice(0,8));
   }
 }
 function delHist(i){const h=JSON.parse(localStorage.getItem(HS)||"[]");h.splice(i,1);localStorage.setItem(HS,JSON.stringify(h));rHist()}
